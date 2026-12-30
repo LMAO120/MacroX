@@ -28,6 +28,24 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Install SDK packages
+        shell: bash
+        run: |
+          set -e
+          sdkmanager --version
+          sdkmanager --install \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
+
+      - name: Verify Android SDK
+        shell: bash
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          adb version
+          sdkmanager --list_installed
+
+
       - name: Install Android SDK
         run: |
           yes | sdkmanager --licenses
